@@ -28,6 +28,7 @@ import { Plug } from '@gitroom/helpers/decorators/plug.decorator';
 import { timer } from '@gitroom/helpers/utils/timer';
 import axios from 'axios';
 import { stripHtmlValidation } from '@gitroom/helpers/utils/strip.html.validation';
+import { BlueskyDto } from '@gitroom/nestjs-libraries/dtos/posts/providers-settings/bluesky.dto';
 import { Rules } from '@gitroom/nestjs-libraries/chat/rules.description.decorator';
 import { hasExtension } from '@gitroom/helpers/utils/has.extension';
 
@@ -163,6 +164,7 @@ export class BlueskyProvider extends SocialAbstract implements SocialProvider {
   override maxConcurrentJob = 2; // Bluesky has moderate rate limits
   identifier = 'bluesky';
   name = 'Bluesky';
+  dto = BlueskyDto;
   toolTip = "We don’t currently support two-factor authentication. If it’s enabled on Bluesky, you’ll need to disable it."
   isBetweenSteps = false;
   scopes = ['write:statuses', 'profile', 'write:media'];
@@ -353,6 +355,14 @@ export class BlueskyProvider extends SocialAbstract implements SocialProvider {
     return { embed, images };
   }
 
+  // Optional BCP-47 language(s) for the post, taken from the Bluesky settings.
+  // Sets the AT Protocol `langs` field so language-based feeds/filters surface
+  // the post to the right audience. Returns [] when no language is configured.
+  private getLangs(post: PostDetails): string[] {
+    const language = (post?.settings as BlueskyDto)?.language?.trim();
+    return language ? [language] : [];
+  }
+
   async post(
     id: string,
     accessToken: string,
@@ -370,11 +380,14 @@ export class BlueskyProvider extends SocialAbstract implements SocialProvider {
 
     await rt.detectFacets(agent);
 
+    const langs = this.getLangs(firstPost);
+
     // @ts-ignore
     const { cid, uri, commit } = await agent.post({
       text: rt.text,
       facets: rt.facets,
       createdAt: new Date().toISOString(),
+      ...(langs.length ? { langs } : {}),
       ...(Object.keys(embed).length > 0 ? { embed } : {}),
     });
 
@@ -407,6 +420,8 @@ export class BlueskyProvider extends SocialAbstract implements SocialProvider {
 
     await rt.detectFacets(agent);
 
+    const langs = this.getLangs(commentPost);
+
     // Get the parent post info to get its CID
     const parentUri = lastCommentId || postId;
 
@@ -428,6 +443,7 @@ export class BlueskyProvider extends SocialAbstract implements SocialProvider {
       text: rt.text,
       facets: rt.facets,
       createdAt: new Date().toISOString(),
+      ...(langs.length ? { langs } : {}),
       ...(Object.keys(embed).length > 0 ? { embed } : {}),
       reply: {
         root: {
