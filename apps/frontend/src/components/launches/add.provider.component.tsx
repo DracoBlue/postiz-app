@@ -1,4 +1,5 @@
 'use client';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
 
 import { useModals } from '@gitroom/frontend/components/layout/new-modal';
 import React, { FC, useCallback, useMemo } from 'react';
@@ -346,7 +347,7 @@ const ChromeExtensionWarning: FC<{
           We will store your cookies securely to facilitate the connection.
         </li>
         <li>
-          Postiz does not take responsibility for any issues arising or account
+          {brandName()} does not take responsibility for any issues arising or account
           termination due to the use of this method.
         </li>
       </ul>

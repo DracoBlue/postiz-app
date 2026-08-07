@@ -1,6 +1,19 @@
 import React from 'react';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
+import { brandLogoTextUrl } from '@gitroom/helpers/utils/brand.logo.text.url';
 
 export const LogoTextComponent = () => {
+  const customLogo = brandLogoTextUrl();
+  if (customLogo) {
+    return (
+      <img
+        src={customLogo}
+        alt={brandName()}
+        height={33}
+        className="h-[33px] w-auto object-contain"
+      />
+    );
+  }
   return (
     <svg
       width="101"

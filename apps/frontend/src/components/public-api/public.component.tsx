@@ -1,4 +1,5 @@
 'use client';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
 
 import { useState, useCallback } from 'react';
 import { useSWRConfig } from 'swr';
@@ -556,7 +557,7 @@ const PublicApiContent = () => {
         <br />
         {t(
           'api_auth_note_line2',
-          'If you are building a product that schedules posts on behalf of other Postiz users,'
+          `If you are building a product that schedules posts on behalf of other ${brandName()} users,`
         )}
         <br />
         {t(
@@ -578,7 +579,7 @@ const PublicApiContent = () => {
             <div className="text-[13px] text-customColor18 mt-[2px]">
               {t(
                 'use_postiz_api_to_integrate_with_your_tools',
-                'Use Postiz API to integrate with your tools.'
+                `Use ${brandName()} API to integrate with your tools.`
               )}
             </div>
           </div>

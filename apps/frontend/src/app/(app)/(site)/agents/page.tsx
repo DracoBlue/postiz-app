@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
 
 export const metadata: Metadata = {
-  title: 'Postiz - Agent',
+  title: `${brandName()} - Agent`,
   description: '',
 };
 

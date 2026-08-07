@@ -1,4 +1,5 @@
 'use client';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
 
 import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Web3ProviderInterface } from '@gitroom/frontend/components/launches/web3/web3.provider.interface';
@@ -37,7 +38,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
         method: 'POST',
         body: JSON.stringify({
           name: agentName.trim(),
-          description: agentDescription.trim() || 'Postiz social media scheduler',
+          description: agentDescription.trim() || `${brandName()} social media scheduler`,
         }),
       });
 

@@ -2,6 +2,7 @@
 
 import React, { ReactNode, useCallback } from 'react';
 import { Logo } from '@gitroom/frontend/components/new-layout/logo';
+import { brandSourceUrl } from '@gitroom/helpers/utils/brand.source.url';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 const ModeComponent = dynamic(
   () => import('@gitroom/frontend/components/layout/mode.component'),
@@ -113,6 +114,16 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                         <div className="flex flex-col h-full gap-[32px] flex-1 py-[12px]">
                           <Logo />
                           <TopMenu />
+                          <a
+                            href={brandSourceUrl()}
+                            target="_blank"
+                            rel="noreferrer"
+                            data-tooltip-id="tooltip"
+                            data-tooltip-content="Source code (AGPL)"
+                            className="mt-auto flex justify-center text-textItemBlur hover:text-newTextColor text-[13px] font-[700]"
+                          >
+                            {'</>'}
+                          </a>
                         </div>
                       </div>
                     </div>

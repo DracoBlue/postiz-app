@@ -9,6 +9,7 @@ import {
   withProvider,
 } from '@gitroom/frontend/components/new-launch/providers/high.order.provider';
 import { TikTokDto } from '@gitroom/nestjs-libraries/dtos/posts/providers-settings/tiktok.dto';
+import { tiktokDefaultTitle } from '@gitroom/helpers/utils/brand.tiktok.default';
 import { useSettings } from '@gitroom/frontend/components/launches/helpers/use.values';
 import { Select } from '@gitroom/react/form/select';
 import { Checkbox } from '@gitroom/react/form/checkbox';
@@ -54,7 +55,7 @@ const TikTokSettings: FC<{
     }
     return t(
       'tiktok_restriction_upload_video',
-      'TikTok restriction: For upload-only video, TikTok does not accept a title or message. The content will default to "#Postiz" and you can edit it inside the TikTok app before publishing.'
+      `TikTok restriction: For upload-only video, TikTok does not accept a title or message. The content will default to "${tiktokDefaultTitle()}" and you can edit it inside the TikTok app before publishing.`
     );
   }, [hasMedia, isUploadMode, isVideo, t]);
 

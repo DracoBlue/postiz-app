@@ -1,4 +1,5 @@
 'use client';
+import { brandName } from '@gitroom/helpers/utils/brand.name';
 
 import React, {
   FC,
@@ -72,7 +73,7 @@ export const AgentChat: FC = () => {
             className="w-full h-full"
             labels={{
               title: t('your_assistant', 'Your Assistant'),
-              initial: t('agent_welcome_message', `Hello, I am your Postiz agent 🙌🏻.
+              initial: t('agent_welcome_message', `Hello, I am your ${brandName()} agent 🙌🏻.
               
 I can schedule a post or multiple posts to multiple channels and generate pictures and videos.
 

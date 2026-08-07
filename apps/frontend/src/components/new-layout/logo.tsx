@@ -1,6 +1,21 @@
 'use client';
 
+import { brandName } from '@gitroom/helpers/utils/brand.name';
+import { brandLogoUrl } from '@gitroom/helpers/utils/brand.logo.url';
+
 export const Logo = () => {
+  const customLogo = brandLogoUrl();
+  if (customLogo) {
+    return (
+      <img
+        src={customLogo}
+        alt={`${brandName()} logo`}
+        width={60}
+        height={60}
+        className="mt-[8px] min-w-[60px] min-h-[60px] object-contain"
+      />
+    );
+  }
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
